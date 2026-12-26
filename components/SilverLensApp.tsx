@@ -102,7 +102,8 @@ export function SilverLensApp() {
       });
   }, []);
 
-  const canIdentify = shots.length > 0 && !busy;
+  const statusReady = status !== null;
+  const canIdentify = shots.length > 0 && !busy && statusReady;
   const demo = status?.demo ?? true;
 
   const addShot = (dataUrl: string) => {
@@ -137,8 +138,12 @@ export function SilverLensApp() {
       setError("Punch or upload at least one angle of the item.");
       return;
     }
+    if (!status) {
+      setError("The bench is still checking whether a vision key is loaded.");
+      return;
+    }
     if (offline && !forceDemo && !demo) {
-      setError("The bench is offline. Reconnect, or run the demo plate.");
+      setError("The bench is offline. Reconnect for a live reading. Demo still needs the app server.");
       return;
     }
 
@@ -150,7 +155,7 @@ export function SilverLensApp() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           images: shots.map((shot) => shot.dataUrl),
-          demo: forceDemo,
+          demo: forceDemo || demo,
         }),
       });
       const payload = (await response.json()) as IdentifyOk | { ok: false; error: string };
@@ -163,6 +168,7 @@ export function SilverLensApp() {
         capturedAt: new Date().toISOString(),
         mode: payload.mode,
         result: payload.result,
+        fields: payload.preset?.fields ?? status.catalog?.fields ?? [],
       };
       writeSession([record, ...readSession()]);
     } catch (identifyError) {
@@ -264,7 +270,13 @@ export function SilverLensApp() {
               onClick={() => void identify(false)}
               disabled={!canIdentify}
             >
-              {busy ? "Reading marks…" : demo ? "Run demo catalog" : "Catalog this piece"}
+              {busy
+                ? "Reading marks…"
+                : !statusReady
+                  ? "Checking bench…"
+                  : demo
+                    ? "Run demo catalog"
+                    : "Catalog this piece"}
             </button>
             {!demo && (
               <button
@@ -292,7 +304,7 @@ export function SilverLensApp() {
 
           {offline && (
             <p className="banner banner-warn" role="status">
-              Network is down. Live readings need a connection. The demo plate still works.
+              Network is down. Live readings need a connection. Demo still needs the app server.
             </p>
           )}
           {error && (
@@ -312,7 +324,7 @@ export function SilverLensApp() {
           {current ? (
             <CatalogCard
               result={current.result}
-              fields={current.preset?.fields ?? status?.catalog?.fields ?? []}
+              fields={current.preset?.fields ?? []}
               mode={current.mode}
               notice={current.notice}
             />
@@ -369,6 +381,13 @@ export function SilverLensApp() {
                       ok: true,
                       mode: record.mode,
                       notice: record.mode === "demo" ? "Demo plate record from this session." : null,
+                      preset: record.fields
+                        ? {
+                            preset: String(record.result.preset ?? ""),
+                            presetLabel: String(record.result.preset ?? "catalog"),
+                            fields: record.fields,
+                          }
+                        : undefined,
                       result: record.result,
                     })
                   }

@@ -66,6 +66,8 @@ To add your own fields, edit the preset in `catalog.config.json`. Each field nee
 
 You can also add a whole new preset object under `presets`. The schema, prompt, catalog card, and CSV export follow the active preset. No app code change is required for extra fields.
 
+Field ids must start with a letter and use only letters, numbers, or underscores. These ids are reserved: `preset`, `catalogTitle`, `description`, `tags`, `undetermined`, `overallConfidence`, `notes`, `id`, `capturedAt`, `mode`. Demo mode fills missing custom fields with placeholders so a config edit does not break the demo plate.
+
 ## Environment variables
 
 | Variable | Role |
@@ -152,6 +154,8 @@ Markings must be transcribed as seen. The prompt forbids inventing a mark the mo
 - Size and weight ranges are inferences unless a ruler or scale is in the photo.
 - This is a catalog aid, **not an appraisal**.
 - Demo mode returns the same example record for every photo. Use it to try the bench, not to identify a real item.
+- A public deployment with a vision key lets any caller spend that key's quota. Keep the app private, or put it behind your own access control.
+- Demo mode still needs the app server. It does not run from a disconnected browser tab.
 - The session cabinet is per browser tab session. Export JSON or CSV if you want to keep a list.
 
 ## License

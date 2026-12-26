@@ -1,6 +1,21 @@
 import catalogConfigJson from "../catalog.config.json" with { type: "json" };
 import { z } from "zod";
 
+export const RESERVED_FIELD_IDS = [
+  "preset",
+  "catalogTitle",
+  "description",
+  "tags",
+  "undetermined",
+  "overallConfidence",
+  "notes",
+  "id",
+  "capturedAt",
+  "mode",
+] as const;
+
+const FIELD_ID = /^[A-Za-z][A-Za-z0-9_]*$/;
+
 export const FIELD_KINDS = [
   "itemType",
   "nullableText",
@@ -63,6 +78,14 @@ export function parseCatalogConfig(raw: unknown): CatalogConfig {
   for (const [presetId, preset] of Object.entries(config.presets)) {
     const ids = new Set<string>();
     for (const field of preset.fields) {
+      if (!FIELD_ID.test(field.id)) {
+        throw new Error(
+          `Preset "${presetId}" field id "${field.id}" must start with a letter and use only letters, numbers, or underscores.`,
+        );
+      }
+      if ((RESERVED_FIELD_IDS as readonly string[]).includes(field.id)) {
+        throw new Error(`Preset "${presetId}" cannot use reserved field id "${field.id}".`);
+      }
       if (ids.has(field.id)) {
         throw new Error(`Preset "${presetId}" repeats field id "${field.id}".`);
       }

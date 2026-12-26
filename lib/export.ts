@@ -1,17 +1,25 @@
 import type { CatalogIdentification } from "./schema";
 
+export type CatalogFieldMeta = {
+  id: string;
+  label: string;
+  kind: string;
+};
+
 export type CatalogRecord = {
   id: string;
   capturedAt: string;
   mode: "demo" | "live";
   result: CatalogIdentification;
+  fields?: CatalogFieldMeta[];
 };
 
 function csvEscape(value: string): string {
-  if (/[",\n]/.test(value)) {
-    return `"${value.replaceAll('"', '""')}"`;
+  const neutralized = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  if (/[",\n\r]/.test(neutralized)) {
+    return `"${neutralized.replaceAll('"', '""')}"`;
   }
-  return value;
+  return neutralized;
 }
 
 function cellValue(value: unknown): string {
@@ -28,7 +36,8 @@ export function recordsToJson(records: CatalogRecord[]): string {
       id: record.id,
       capturedAt: record.capturedAt,
       mode: record.mode,
-      ...record.result,
+      fields: record.fields ?? [],
+      result: record.result,
     })),
     null,
     2,
@@ -53,7 +62,9 @@ export function recordsToCsv(records: CatalogRecord[]): string {
     }),
   );
 
-  return [headers.join(","), ...rows.map((row) => row.join(","))].join("\n");
+  return [headers.map((header) => csvEscape(header)).join(","), ...rows.map((row) => row.join(","))].join(
+    "\n",
+  );
 }
 
 export function downloadText(filename: string, contents: string, mime: string) {

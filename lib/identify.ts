@@ -136,15 +136,23 @@ export async function identifyItem(
   const preset = publicCatalogStatus(env);
 
   if (useDemo) {
-    return {
-      ok: true,
-      mode: "demo",
-      model: null,
-      provider: "Demo plate",
-      notice: DEMO_NOTICE,
-      preset,
-      result: getDemoIdentification(env),
-    };
+    try {
+      return {
+        ok: true,
+        mode: "demo",
+        model: null,
+        provider: "Demo plate",
+        notice: DEMO_NOTICE,
+        preset,
+        result: getDemoIdentification(env),
+      };
+    } catch (error) {
+      return {
+        ok: false,
+        status: 500,
+        error: error instanceof Error ? error.message : "The demo plate could not be loaded.",
+      };
+    }
   }
 
   try {

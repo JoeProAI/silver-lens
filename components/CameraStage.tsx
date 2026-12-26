@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { grabVideoFrame } from "@/lib/capture";
+import { mapCoverPoint } from "@/lib/loupe";
 
 type CameraInfo = {
   deviceId: string;
@@ -84,7 +85,11 @@ export function CameraStage({ disabled = false, onCapture }: CameraStageProps) {
           await videoRef.current.play();
         }
         setLive(true);
+        const openedId = stream.getVideoTracks()[0]?.getSettings().deviceId;
         await refreshCameras();
+        if (openedId) {
+          setSelectedId(openedId);
+        }
       } catch (error) {
         const message =
           error instanceof DOMException && error.name === "NotAllowedError"
@@ -129,19 +134,23 @@ export function CameraStage({ disabled = false, onCapture }: CameraStageProps) {
     const canvas = loupeRef.current;
     if (!stage || !video || !canvas || !video.videoWidth) return;
 
-    const rect = stage.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const y = clientY - rect.top;
-    setLoupe({ x, y });
+    const stageRect = stage.getBoundingClientRect();
+    const videoRect = video.getBoundingClientRect();
+    setLoupe({ x: clientX - stageRect.left, y: clientY - stageRect.top });
 
     const context = canvas.getContext("2d");
     if (!context) return;
 
-    const scaleX = video.videoWidth / rect.width;
-    const scaleY = video.videoHeight / rect.height;
+    const mapped = mapCoverPoint(
+      clientX,
+      clientY,
+      videoRect,
+      video.videoWidth,
+      video.videoHeight,
+    );
     const sourceSize = 90;
-    const sx = x * scaleX - sourceSize / 2;
-    const sy = y * scaleY - sourceSize / 2;
+    const sx = mapped.sourceX - sourceSize / 2;
+    const sy = mapped.sourceY - sourceSize / 2;
 
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.save();

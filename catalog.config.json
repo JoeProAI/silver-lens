@@ -1,0 +1,155 @@
+{
+  "activePreset": "general",
+  "presets": {
+    "general": {
+      "label": "General items",
+      "clerkRole": "You are the catalog clerk for Silver Lens, a tool that identifies and catalogs any physical item from photographs.",
+      "subjectHint": "any physical item, such as household goods, tools, electronics, clothing, furniture, toys, documents, or collectibles",
+      "categories": [
+        "household",
+        "electronics",
+        "clothing",
+        "tool",
+        "furniture",
+        "toy",
+        "collectible",
+        "document",
+        "other",
+        "unknown"
+      ],
+      "fields": [
+        {
+          "id": "itemType",
+          "label": "Item type",
+          "kind": "itemType",
+          "prompt": "What the object is, plus one category from the allowed list."
+        },
+        {
+          "id": "brandOrMaker",
+          "label": "Brand or maker",
+          "kind": "nullableText",
+          "prompt": "Brand or maker only if a name, logo, or distinctive mark is visible or strongly indicated. Otherwise null."
+        },
+        {
+          "id": "modelName",
+          "label": "Model or name",
+          "kind": "nullableText",
+          "prompt": "Model number or product name only if readable. Otherwise null."
+        },
+        {
+          "id": "markings",
+          "label": "Visible text and markings",
+          "kind": "markings",
+          "prompt": "Transcribe visible text, labels, stamps, and markings exactly as seen. Never invent letters or symbols."
+        },
+        {
+          "id": "materials",
+          "label": "Materials",
+          "kind": "reasonedText",
+          "prompt": "Visible materials, with reasoning. Photos are not a lab test."
+        },
+        {
+          "id": "era",
+          "label": "Approximate era or age",
+          "kind": "nullableText",
+          "prompt": "Approximate era or age if inferable. Otherwise null."
+        },
+        {
+          "id": "condition",
+          "label": "Condition",
+          "kind": "notes",
+          "prompt": "Visible wear, damage, completeness, and cleanliness."
+        },
+        {
+          "id": "sizeEstimate",
+          "label": "Dimensions or size estimate",
+          "kind": "estimate",
+          "prompt": "Size or dimensions if inferable from the photos or a reference object. Otherwise range null."
+        }
+      ]
+    },
+    "silver": {
+      "label": "Silver and collectibles",
+      "clerkRole": "You are the catalog clerk for Silver Lens using the silver and collectibles preset: silverware, sterling, silverplate, coins, jewelry, and related collectibles.",
+      "subjectHint": "silverware, sterling, silverplate, coins, jewelry, and related collectibles",
+      "categories": [
+        "flatware",
+        "hollowware",
+        "coin",
+        "jewelry",
+        "ingot_or_bar",
+        "other",
+        "unknown"
+      ],
+      "fields": [
+        {
+          "id": "itemType",
+          "label": "Item type",
+          "kind": "itemType",
+          "prompt": "What the object is, plus one category from the allowed list."
+        },
+        {
+          "id": "brandOrMaker",
+          "label": "Maker",
+          "kind": "nullableText",
+          "prompt": "Maker only if a name or registered punch is readable. Otherwise null."
+        },
+        {
+          "id": "modelName",
+          "label": "Pattern or name",
+          "kind": "nullableText",
+          "prompt": "Pattern or object name only if identifiable. Otherwise null."
+        },
+        {
+          "id": "markings",
+          "label": "Visible text and markings",
+          "kind": "markings",
+          "prompt": "Transcribe every visible mark as seen. Never invent a hallmark."
+        },
+        {
+          "id": "hallmarks",
+          "label": "Hallmarks",
+          "kind": "markings",
+          "prompt": "Hallmarks and assay punches only if visible. Copy them as seen. If a punch is blurry, transcribe what you can and lower confidence. Never invent a hallmark."
+        },
+        {
+          "id": "alloyGuess",
+          "label": "Alloy guess",
+          "kind": "enumGuess",
+          "options": ["sterling_925", "coin_silver", "silverplate_epns", "800_835", "unknown"],
+          "prompt": "Alloy guess from photos only. Use one of the allowed values. Photos cannot assay metal."
+        },
+        {
+          "id": "materials",
+          "label": "Materials",
+          "kind": "reasonedText",
+          "prompt": "Visible materials besides or including the metal body."
+        },
+        {
+          "id": "era",
+          "label": "Approximate era or age",
+          "kind": "nullableText",
+          "prompt": "Approximate era if inferable. Otherwise null."
+        },
+        {
+          "id": "condition",
+          "label": "Condition",
+          "kind": "notes",
+          "prompt": "Visible wear, dents, polish, and repairs."
+        },
+        {
+          "id": "sizeEstimate",
+          "label": "Dimensions or size estimate",
+          "kind": "estimate",
+          "prompt": "Length or size if inferable. Otherwise range null."
+        },
+        {
+          "id": "estimatedWeight",
+          "label": "Estimated weight",
+          "kind": "estimate",
+          "prompt": "Weight range only if inferable from form or a scale in frame. Otherwise range null."
+        }
+      ]
+    }
+  }
+}

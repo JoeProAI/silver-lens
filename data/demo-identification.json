@@ -1,0 +1,63 @@
+{
+  "preset": "general",
+  "catalogTitle": "Glazed ceramic mug with MADE IN JAPAN stamp, brand unread",
+  "description": "A handled ceramic mug with a cream glaze and a dark foot ring. A country-of-origin stamp is visible on the base. No brand name is readable on the demo plate.",
+  "itemType": {
+    "value": "Mug",
+    "category": "household",
+    "confidence": 0.9
+  },
+  "brandOrMaker": {
+    "value": null,
+    "confidence": 0.16
+  },
+  "modelName": {
+    "value": null,
+    "confidence": 0.14
+  },
+  "markings": [
+    {
+      "transcription": "MADE IN JAPAN",
+      "location": "underside of the base",
+      "confidence": 0.81
+    }
+  ],
+  "materials": {
+    "value": "Glazed ceramic",
+    "reasoning": "The body looks like fired clay with a glossy glaze. A photo cannot confirm the clay body or glaze chemistry.",
+    "confidence": 0.7
+  },
+  "era": {
+    "value": "Possibly mid to late 20th century",
+    "confidence": 0.32
+  },
+  "condition": {
+    "notes": "Light utensil marks inside the bowl. No chips on the rim in the demo view. Handle looks intact.",
+    "confidence": 0.58
+  },
+  "sizeEstimate": {
+    "range": "About 8–10 cm tall",
+    "reasoning": "Typical mug proportions. No ruler is in frame, so this is a form guess only.",
+    "confidence": 0.3
+  },
+  "tags": ["household", "mug", "ceramic", "made-in-japan", "demo-plate"],
+  "undetermined": [
+    {
+      "field": "brandOrMaker",
+      "reason": "No maker name or logo is readable on the demo plate.",
+      "helpfulPhoto": "A sharp close-up of the full underside, including any stamp around MADE IN JAPAN."
+    },
+    {
+      "field": "modelName",
+      "reason": "No model or pattern name is visible.",
+      "helpfulPhoto": "Photos of every side of the mug, including the handle join."
+    },
+    {
+      "field": "sizeEstimate",
+      "reason": "No ruler or scale is in frame.",
+      "helpfulPhoto": "The mug beside a ruler, or a top-down shot with a tape measure."
+    }
+  ],
+  "overallConfidence": 0.52,
+  "notes": "Bundled demo plate. This JSON is an example catalog record, not a live reading of your photo."
+}

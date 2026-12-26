@@ -1,0 +1,80 @@
+{
+  "preset": "silver",
+  "catalogTitle": "Sterling teaspoon with STERLING mark, maker unread",
+  "description": "A teaspoon with a cool white metal body. STERLING is struck on the reverse of the handle. Maker and pattern are unread on the demo plate.",
+  "itemType": {
+    "value": "Teaspoon",
+    "category": "flatware",
+    "confidence": 0.86
+  },
+  "brandOrMaker": {
+    "value": null,
+    "confidence": 0.18
+  },
+  "modelName": {
+    "value": null,
+    "confidence": 0.22
+  },
+  "markings": [
+    {
+      "transcription": "STERLING",
+      "location": "reverse of the handle, near the neck",
+      "confidence": 0.78
+    }
+  ],
+  "hallmarks": [
+    {
+      "transcription": "STERLING",
+      "location": "reverse of the handle, near the neck",
+      "confidence": 0.78
+    },
+    {
+      "transcription": "lion passant (worn)",
+      "location": "reverse of the handle, left of STERLING",
+      "confidence": 0.41
+    }
+  ],
+  "alloyGuess": {
+    "guess": "sterling_925",
+    "reasoning": "The demo plate shows the word STERLING. That is a common sterling mark, but a photograph cannot prove alloy.",
+    "confidence": 0.62
+  },
+  "materials": {
+    "value": "White metal, possibly silver or plate",
+    "reasoning": "The surface looks metallic. Wear-through is not visible, so plate versus solid metal stays uncertain.",
+    "confidence": 0.5
+  },
+  "era": {
+    "value": "Possibly late 19th to mid 20th century",
+    "confidence": 0.34
+  },
+  "condition": {
+    "notes": "Light surface scratches in the bowl. Handle edges still crisp. No visible monogram.",
+    "confidence": 0.55
+  },
+  "sizeEstimate": {
+    "range": "About 14–16 cm long",
+    "reasoning": "Typical teaspoon length. No ruler is in frame.",
+    "confidence": 0.3
+  },
+  "estimatedWeight": {
+    "range": "25–40 g",
+    "reasoning": "A standard teaspoon is often in this band. No scale is in frame.",
+    "confidence": 0.28
+  },
+  "tags": ["flatware", "teaspoon", "sterling-guess", "hallmarked", "demo-plate"],
+  "undetermined": [
+    {
+      "field": "brandOrMaker",
+      "reason": "No maker's name or registered punch is readable on the demo plate.",
+      "helpfulPhoto": "A sharp, raking-light close-up of every punch on the reverse of the handle."
+    },
+    {
+      "field": "alloyGuess",
+      "reason": "STERLING is visible, but plating can imitate the word and photos cannot assay metal.",
+      "helpfulPhoto": "A macro of the mark edges and any wear-through that shows base metal."
+    }
+  ],
+  "overallConfidence": 0.48,
+  "notes": "Bundled silver-preset demo plate. Example catalog record, not a live reading."
+}
